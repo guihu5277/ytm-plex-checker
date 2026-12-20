@@ -4,6 +4,19 @@
 
 **Language / 语言:** [English](#english) · [简体中文](#简体中文)
 
+![YTM × Plex Checker — Inline Plex Badges on YouTube Music Charts](./docs/screenshot-chart.png)
+
+<details open>
+<summary><strong>More Screenshots / 更多预览图 (Bilingual Popup &amp; Up Next Queue)</strong></summary>
+
+<br/>
+
+![YTM × Plex Checker — Bilingual EN/ZH Extension Popup](./docs/screenshot-popup.png)
+
+![YTM × Plex Checker — Up Next Queue Badges](./docs/screenshot-queue.png)
+
+</details>
+
 ---
 
 <a id="english"></a>
