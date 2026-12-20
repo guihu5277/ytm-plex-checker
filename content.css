@@ -1,0 +1,560 @@
+/* YTM × Plex Checker injected player-bar badge & popover */
+
+#ytm-plex-badge-wrap {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 12px;
+  flex-shrink: 0;
+  font-family: "YouTube Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  z-index: 20;
+}
+
+#ytm-plex-badge-wrap.ytm-plex-floating {
+  position: fixed;
+  left: 20px;
+  bottom: 84px;
+  margin-left: 0;
+  z-index: 9999;
+}
+
+#ytm-plex-badge-wrap.ytm-plex-floating .ytm-plex-pill {
+  background: rgba(24, 24, 29, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+}
+
+.ytm-plex-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e4e4e7;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease, color 150ms ease;
+}
+
+.ytm-plex-pill:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.ytm-plex-pill:active {
+  transform: scale(0.97);
+}
+
+.ytm-plex-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #a1a1aa;
+}
+
+.ytm-plex-codec {
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+/* Status variants */
+.ytm-plex-pill[data-status="found"] {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.42);
+  color: #dcfce7;
+}
+.ytm-plex-pill[data-status="found"]:hover {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: rgba(34, 197, 94, 0.65);
+}
+.ytm-plex-pill[data-status="found"] .ytm-plex-dot {
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
+}
+
+.ytm-plex-pill[data-status="possible"] {
+  background: rgba(229, 160, 13, 0.15);
+  border-color: rgba(229, 160, 13, 0.45);
+  color: #fef3c7;
+}
+.ytm-plex-pill[data-status="possible"]:hover {
+  background: rgba(229, 160, 13, 0.24);
+}
+.ytm-plex-pill[data-status="possible"] .ytm-plex-dot {
+  background: #e5a00d;
+  box-shadow: 0 0 8px rgba(229, 160, 13, 0.55);
+}
+
+.ytm-plex-pill[data-status="missing"] {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #a1a1aa;
+}
+.ytm-plex-pill[data-status="missing"] .ytm-plex-dot {
+  background: #71717a;
+}
+
+.ytm-plex-pill[data-status="checking"] .ytm-plex-dot {
+  background: #e5a00d;
+  animation: ytm-plex-pulse 1s ease-in-out infinite;
+}
+
+.ytm-plex-pill[data-status="unconfigured"] {
+  background: rgba(229, 160, 13, 0.12);
+  border-color: rgba(229, 160, 13, 0.5);
+  color: #fde68a;
+}
+.ytm-plex-pill[data-status="unconfigured"] .ytm-plex-dot {
+  background: #e5a00d;
+}
+
+.ytm-plex-pill[data-status="error"] {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.42);
+  color: #fecaca;
+}
+.ytm-plex-pill[data-status="error"] .ytm-plex-dot {
+  background: #ef4444;
+}
+
+@keyframes ytm-plex-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Anchored Popover Card */
+#ytm-plex-popover {
+  position: fixed;
+  width: 390px;
+  max-width: calc(100vw - 24px);
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: rgba(22, 22, 26, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  color: #f4f4f5;
+  font-family: "YouTube Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  z-index: 2147483000;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+#ytm-plex-popover.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ytm-plex-pop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ytm-plex-pop-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ytm-plex-pop-status {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.ytm-plex-pop-server {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(229, 160, 13, 0.14);
+  color: #f6c453;
+  white-space: nowrap;
+}
+
+.ytm-plex-pop-close {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.ytm-plex-pop-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.ytm-plex-pop-query {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.ytm-plex-pop-song {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ytm-plex-pop-artist {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #a1a1aa;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ytm-plex-pop-body {
+  padding: 10px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+}
+
+.ytm-plex-match-card {
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.ytm-plex-match-card:hover {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.ytm-plex-match-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ytm-plex-match-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fafafa;
+  line-height: 1.35;
+}
+
+.ytm-plex-match-score {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(34, 197, 94, 0.16);
+  color: #86efac;
+}
+
+.ytm-plex-match-score.warn {
+  background: rgba(229, 160, 13, 0.18);
+  color: #fcd34d;
+}
+
+.ytm-plex-match-sub {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #a1a1aa;
+  line-height: 1.35;
+}
+
+.ytm-plex-match-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.ytm-plex-tag {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d4d4d8;
+}
+
+.ytm-plex-tag.lib {
+  background: rgba(229, 160, 13, 0.14);
+  color: #f6c453;
+}
+
+.ytm-plex-tag.audio {
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+}
+
+.ytm-plex-match-path {
+  margin-top: 6px;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #71717a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ytm-plex-match-actions {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ytm-plex-open-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #f6c453;
+  text-decoration: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(229, 160, 13, 0.12);
+  transition: background-color 120ms ease;
+}
+
+.ytm-plex-open-link:hover {
+  background: rgba(229, 160, 13, 0.24);
+}
+
+.ytm-plex-empty {
+  padding: 14px 8px;
+  text-align: center;
+  color: #a1a1aa;
+  line-height: 1.5;
+}
+
+.ytm-plex-empty strong {
+  display: block;
+  color: #e4e4e7;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.ytm-plex-empty-hint {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #71717a;
+}
+
+.ytm-plex-pop-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ytm-plex-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ytm-plex-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: #e4e4e7;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.ytm-plex-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.ytm-plex-btn.primary {
+  background: rgba(229, 160, 13, 0.2);
+  border-color: rgba(229, 160, 13, 0.5);
+  color: #fde68a;
+}
+
+.ytm-plex-btn.primary:hover {
+  background: rgba(229, 160, 13, 0.32);
+}
+
+.ytm-plex-btn.saved {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #86efac;
+}
+
+/* Inline badges inside playlist / chart / album / search / queue rows */
+.ytm-plex-row-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  margin: 0 12px 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #a1a1aa;
+  font-family: "YouTube Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  user-select: none;
+  z-index: 5;
+  transition: opacity 140ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 100ms ease;
+}
+
+.ytm-plex-row-badge:hover {
+  transform: scale(1.03);
+}
+
+.ytm-plex-row-badge:active {
+  transform: scale(0.97);
+}
+
+.ytm-plex-row-badge .ytm-plex-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.ytm-plex-row-badge[data-status="checking"] {
+  opacity: 0.45;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.ytm-plex-row-badge[data-status="checking"] .ytm-plex-dot {
+  background: #e5a00d;
+  animation: ytm-plex-pulse 1s ease-in-out infinite;
+}
+
+.ytm-plex-row-badge[data-status="found"] {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #86efac;
+  opacity: 1;
+}
+
+.ytm-plex-row-badge[data-status="found"]:hover {
+  background: rgba(34, 197, 94, 0.28);
+  border-color: rgba(34, 197, 94, 0.72);
+}
+
+.ytm-plex-row-badge[data-status="found"] .ytm-plex-dot {
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
+}
+
+.ytm-plex-row-badge[data-status="possible"] {
+  background: rgba(229, 160, 13, 0.16);
+  border-color: rgba(229, 160, 13, 0.45);
+  color: #fde68a;
+  opacity: 0.95;
+}
+
+.ytm-plex-row-badge[data-status="possible"]:hover {
+  background: rgba(229, 160, 13, 0.28);
+}
+
+.ytm-plex-row-badge[data-status="possible"] .ytm-plex-dot {
+  background: #e5a00d;
+}
+
+.ytm-plex-row-badge[data-status="missing"] {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #a1a1aa;
+  opacity: 0.48;
+}
+
+ytmusic-responsive-list-item-renderer:hover .ytm-plex-row-badge[data-status="missing"],
+ytmusic-player-queue-item:hover .ytm-plex-row-badge[data-status="missing"],
+.ytm-plex-row-badge[data-status="missing"]:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #e4e4e7;
+}
+
+.ytm-plex-row-badge[data-status="missing"] .ytm-plex-dot {
+  background: #71717a;
+}
+
+.ytm-plex-row-badge[data-status="unconfigured"],
+.ytm-plex-row-badge[data-status="error"] {
+  background: rgba(229, 160, 13, 0.12);
+  border-color: rgba(229, 160, 13, 0.35);
+  color: #fcd34d;
+  opacity: 0.8;
+}
+
+.ytm-plex-row-badge[data-status="error"] {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+/* Tighter spacing inside narrow Up-Next queue rows */
+ytmusic-player-queue-item .ytm-plex-row-badge {
+  height: 20px;
+  padding: 0 7px;
+  margin: 0 8px 0 4px;
+  font-size: 10.5px;
+}

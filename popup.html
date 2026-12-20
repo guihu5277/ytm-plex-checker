@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YTM × Plex Checker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <h1 data-i18n="appTitle">YTM × Plex</h1>
+          <p class="subtitle" data-i18n="appSubtitle">实时音乐库查重助手</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button type="button" id="btn-lang-toggle" class="lang-btn" title="Switch Language">EN</button>
+        <div id="conn-pill" class="conn-pill" data-state="idle">未检测</div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="now" data-i18n="tabNow">当前 &amp; 查询</button>
+      <button type="button" class="tab-btn" data-tab="wishlist">
+        <span data-i18n="tabWishlist">待下载</span>
+        <span id="wishlist-count" class="tab-badge">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="settings" data-i18n="tabSettings">设置</button>
+    </nav>
+
+    <main class="content">
+      <!-- TAB 1: NOW PLAYING & MANUAL SEARCH -->
+      <section id="tab-now" class="tab-panel active">
+        <div class="section-label" data-i18n="secNowPlaying">YouTube Music 当前播放</div>
+        <div id="now-playing-box" class="card">
+          <div class="muted-center" data-i18n="loadingYtm">正在读取 YouTube Music 状态…</div>
+        </div>
+
+        <div class="section-label" style="margin-top: 14px;" data-i18n="secManualSearch">手动查一首歌</div>
+        <form id="manual-search-form" class="search-form">
+          <input id="manual-title" type="text" data-i18n-placeholder="phManualTitle" placeholder="歌名（必填，如：晴天）" required />
+          <input id="manual-artist" type="text" data-i18n-placeholder="phManualArtist" placeholder="歌手（可选，如：周杰伦）" />
+          <button type="submit" class="btn primary" data-i18n="btnSearchPlex">查询 Plex</button>
+        </form>
+        <div id="manual-result-box" class="manual-result hidden"></div>
+      </section>
+
+      <!-- TAB 2: WISHLIST -->
+      <section id="tab-wishlist" class="tab-panel">
+        <div class="wishlist-toolbar">
+          <button type="button" id="btn-copy-wishlist" class="btn" data-i18n="btnCopyText">复制文本</button>
+          <button type="button" id="btn-export-csv" class="btn" data-i18n="btnExportCsv">导出 CSV</button>
+          <button type="button" id="btn-recheck-wishlist" class="btn primary" data-i18n="btnBatchRecheck">批量重查</button>
+          <button type="button" id="btn-clear-wishlist" class="btn danger" data-i18n="btnClear">清空</button>
+        </div>
+        <div id="wishlist-toast" class="inline-notice hidden"></div>
+        <div id="wishlist-list" class="wishlist-list"></div>
+      </section>
+
+      <!-- TAB 3: SETTINGS -->
+      <section id="tab-settings" class="tab-panel">
+        <form id="settings-form" class="settings-form">
+          <div class="field">
+            <label for="cfg-language" data-i18n="lblLanguage">界面语言 / Language</label>
+            <select id="cfg-language">
+              <option value="auto" data-i18n="langOptAuto">跟随浏览器自动检测 (Auto)</option>
+              <option value="zh" data-i18n="langOptZh">简体中文</option>
+              <option value="en" data-i18n="langOptEn">English</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cfg-primary-url" data-i18n="lblPrimaryUrl">Plex 主地址（内网优先）</label>
+            <input id="cfg-primary-url" type="url" placeholder="http://192.168.1.100:32400" required />
+          </div>
+
+          <div class="field">
+            <label for="cfg-fallback-url" data-i18n="lblFallbackUrl">Plex 备用地址（外网自动回退，可选）</label>
+            <input id="cfg-fallback-url" type="url" placeholder="https://plex.example.com:32400" />
+          </div>
+
+          <div class="field">
+            <label for="cfg-token" data-i18n="lblToken">Plex Token (X-Plex-Token)</label>
+            <div class="token-row">
+              <input id="cfg-token" type="password" data-i18n-placeholder="phToken" placeholder="粘贴你的 X-Plex-Token" autocomplete="off" />
+              <button type="button" id="btn-toggle-token" class="btn icon-btn" data-i18n="btnShow">显示</button>
+            </div>
+            <p class="field-hint" data-i18n="tokenHint">
+              在 Plex Web 中打开任意歌曲或影片，点击「更多 (…) → 获取信息 → 查看 XML」，从浏览器地址栏末尾复制 X-Plex-Token= 后面的值。
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="checkbox-row">
+              <input id="cfg-show-overlay" type="checkbox" checked />
+              <span data-i18n="lblShowOverlay">在 YouTube Music 底部播放栏显示 Plex 状态徽章</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label class="checkbox-row">
+              <input id="cfg-show-list-badges" type="checkbox" checked />
+              <span data-i18n="lblShowListBadges">在歌单 / 排行榜 / 专辑 / 搜索列表中直接标注收录状态（无需播放）</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label data-i18n="lblLibraries">检索的 Plex 音乐库</label>
+              <span class="field-sub" data-i18n="lblLibrariesSub">不勾选则默认检索全部音乐库</span>
+            </div>
+            <div id="libraries-list" class="libraries-list">
+              <div class="muted-small" data-i18n="libsEmpty">点击「测试连接并加载音乐库」自动获取</div>
+            </div>
+          </div>
+
+          <div id="settings-status" class="inline-notice hidden"></div>
+
+          <div class="settings-actions">
+            <button type="button" id="btn-test-conn" class="btn" data-i18n="btnTestConn">测试连接并加载音乐库</button>
+            <button type="submit" class="btn primary" data-i18n="btnSave">保存设置</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="lib/i18n.js"></script>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
