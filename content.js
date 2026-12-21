@@ -92,6 +92,17 @@
     return `${m}:${String(s).padStart(2, "0")}`;
   }
 
+  function formatStars(ratingStars, { compact = false } = {}) {
+    if (!ratingStars || !Number.isFinite(ratingStars) || ratingStars <= 0) return "";
+    if (compact) {
+      const num = Number.isInteger(ratingStars) ? String(ratingStars) : ratingStars.toFixed(1);
+      return `★${num}`;
+    }
+    const full = Math.floor(ratingStars);
+    const half = ratingStars - full >= 0.5 ? "½" : "";
+    return `${"★".repeat(full)}${half}`;
+  }
+
   function escapeHtml(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -343,7 +354,10 @@
       const top = state.matches?.[0];
       label = t("pillFound");
       if (top?.audioCodec) {
-        extraBadge = `<span class="ytm-plex-codec">${escapeHtml(top.audioCodec)}</span>`;
+        extraBadge += `<span class="ytm-plex-codec">${escapeHtml(top.audioCodec)}</span>`;
+      }
+      if (top?.ratingStars) {
+        extraBadge += `<span class="ytm-plex-stars" title="Plex ${escapeHtml(String(top.ratingStars))}★">${escapeHtml(formatStars(top.ratingStars))}</span>`;
       }
     } else if (status === "possible") {
       label = t("pillPossible");
@@ -638,12 +652,18 @@
     if (!badge) return;
     const status = result?.status || "checking";
     badge.dataset.status = status;
+    const isQueueRow = Boolean(badge.closest("ytmusic-player-queue-item"));
 
     if (status === "found") {
-      const codec = result.matches?.[0]?.audioCodec;
+      const top = result.matches?.[0];
+      const codec = top?.audioCodec;
       const text = codec ? `Plex · ${codec}` : t("rowFound");
-      badge.innerHTML = `<span class="ytm-plex-dot"></span><span>${escapeHtml(text)}</span>`;
-      badge.title = t("rowTooltipFound", { lib: result.matches?.[0]?.library || t("musicLibraryFallback") });
+      const starsHtml = top?.ratingStars
+        ? `<span class="ytm-plex-stars">${escapeHtml(formatStars(top.ratingStars, { compact: isQueueRow }))}</span>`
+        : "";
+      const starNote = top?.ratingStars ? ` · ${formatStars(top.ratingStars, { compact: true })}` : "";
+      badge.innerHTML = `<span class="ytm-plex-dot"></span><span>${escapeHtml(text)}</span>${starsHtml}`;
+      badge.title = `${t("rowTooltipFound", { lib: top?.library || t("musicLibraryFallback") })}${starNote}`;
     } else if (status === "possible") {
       badge.innerHTML = `<span class="ytm-plex-dot"></span><span>${escapeHtml(t("rowPossible"))}</span>`;
       badge.title = t("rowTooltipPossible");
@@ -918,6 +938,7 @@
             </div>
             <div class="ytm-plex-match-sub">${escapeHtml(subMeta)}</div>
             <div class="ytm-plex-match-tags">
+              ${m.ratingStars ? `<span class="ytm-plex-tag stars">${escapeHtml(formatStars(m.ratingStars))} ${escapeHtml(String(m.ratingStars))}</span>` : ""}
               ${m.library ? `<span class="ytm-plex-tag lib">${escapeHtml(m.library)}</span>` : ""}
               ${m.displayAudio ? `<span class="ytm-plex-tag audio">${escapeHtml(m.displayAudio)}</span>` : ""}
             </div>

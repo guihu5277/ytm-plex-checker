@@ -24,7 +24,7 @@
 ## English
 
 ### Features
-- **Inline List Badges (No Playback Required)**: Browse any chart, playlist, album, artist page, search result, or the "Up Next" queue on YouTube Music — every visible song row automatically shows **`In Plex`** (with codec like `Plex · FLAC`), **`Maybe`**, or **`Missing`**.
+- **Inline List Badges + Plex Star Ratings (No Playback Required)**: Browse any chart, playlist, album, artist page, search result, or the "Up Next" queue on YouTube Music — every visible song row automatically shows **`In Plex`** (with codec like `Plex · FLAC` and your Plex star rating like `★★★★★`), **`Maybe`**, or **`Missing`**.
 - **Player Bar Live Badge**: Displays the Plex status right inside YouTube Music's player bar using `navigator.mediaSession.metadata` + `<video>` duration, resilient to YouTube Music UI updates.
 - **Rich Match Popover**: Click any badge (without starting playback) to inspect matched Plex tracks, library name, audio quality (`FLAC 24bit/96kHz`, `MP3 320 kbps`, etc.), file path, and a 1-click **Open in Plex ↗** link.
 - **Smart Matching Engine**:
@@ -90,7 +90,7 @@ Then open `chrome://extensions/` (or `edge://extensions/`), enable **Developer m
 ## 简体中文
 
 ### 功能特点
-- **列表直接标注（无需播放）**：浏览 YouTube Music 的排行榜、歌单、专辑、歌手热门歌曲、搜索结果或右侧「接下来播放」时，每首可见歌曲右侧自动显示 **`Plex 已有`**（或 `Plex · FLAC`）、**`可能已有`** 或 **`未收录`**。
+- **列表直接标注 + Plex 星级（无需播放）**：浏览 YouTube Music 的排行榜、歌单、专辑、歌手热门歌曲、搜索结果或右侧「接下来播放」时，每首可见歌曲右侧自动显示 **`Plex 已有`**（含音质如 `Plex · FLAC` 与你在 Plex 里的星级评分如 `★★★★★`）、**`可能已有`** 或 **`未收录`**。
 - **底部播放栏实时徽章**：通过原生 `navigator.mediaSession.metadata` 与 `<video>` 时长实时读取当前播放歌曲，不受 YouTube Music 页面改版影响。
 - **详情悬浮卡片**：点击任意徽章（不会触发播放）即可查看匹配到的 Plex 曲目、所属音乐库、音质规格（如 `FLAC · 24bit/96kHz`、`MP3 · 320 kbps`）、文件路径，并支持一键 **在 Plex 中打开 ↗**。
 - **智能匹配引擎**：

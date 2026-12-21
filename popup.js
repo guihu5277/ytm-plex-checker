@@ -44,6 +44,13 @@ function formatSec(sec) {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
+function formatStars(ratingStars) {
+  if (!ratingStars || !Number.isFinite(ratingStars) || ratingStars <= 0) return "";
+  const full = Math.floor(ratingStars);
+  const half = ratingStars - full >= 0.5 ? "½" : "";
+  return `${"★".repeat(full)}${half}`;
+}
+
 function showNotice(el, type, text) {
   el.className = `inline-notice ${type}`;
   el.textContent = text;
@@ -134,6 +141,7 @@ function renderMatchCards(matches) {
               </div>
               <div class="match-item-sub">${escapeHtml(sub)}</div>
               <div class="tag-row">
+                ${m.ratingStars ? `<span class="tag stars">${escapeHtml(formatStars(m.ratingStars))} ${escapeHtml(String(m.ratingStars))}</span>` : ""}
                 ${m.library ? `<span class="tag lib">${escapeHtml(m.library)}</span>` : ""}
                 ${m.displayAudio ? `<span class="tag audio">${escapeHtml(m.displayAudio)}</span>` : ""}
               </div>

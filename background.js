@@ -183,6 +183,8 @@ async function enrichMatches(client, meta, matches, maxEnrich = 3) {
               displayAudio: detail.displayAudio || match.displayAudio,
               parentRatingKey: detail.parentRatingKey || match.parentRatingKey,
               year: detail.year || match.year,
+              userRating: detail.userRating ?? match.userRating ?? null,
+              ratingStars: detail.ratingStars ?? match.ratingStars ?? null,
             };
           }
         } catch {
