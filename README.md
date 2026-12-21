@@ -4,7 +4,7 @@
 
 **Language / 语言:** [English](#english) · [简体中文](#简体中文)
 
-![YTM × Plex Checker — Inline Plex Badges on YouTube Music Charts](./docs/screenshot-chart.png)
+![YTM × Plex Checker — Inline Plex Badges & Star Ratings on YouTube Music](./docs/screenshot-chart.png)
 
 <details open>
 <summary><strong>More Screenshots / 更多预览图 (Bilingual Popup &amp; Up Next Queue)</strong></summary>
